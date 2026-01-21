@@ -1,11 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trisha's Projects</title>
+    <title>Trisha - Projects</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <style>
-        /* project section */
+        :root {
+            /* Galaxy Theme (Default) */
+            --primary-color: #00f3ff;
+            --secondary-color: #bc13fe;
+            --accent-color: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --text-color: white;
+            --text-muted: rgba(255, 255, 255, 0.8);
+            --bg-color: #050505;
+        }
+
+        [data-theme="light"] {
+            /* Light Professional Theme */
+            --primary-color: #2563eb;
+            --secondary-color: #4f46e5;
+            --accent-color: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --text-color: #1e293b;
+            --text-muted: #475569;
+            --bg-color: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            position: relative;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* Canvas Background */
+        #galaxy-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            transition: opacity 0.5s ease;
+        }
+
+        [data-theme="light"] #galaxy-canvas {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Light Mode Background Gradient */
+        .light-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        [data-theme="light"] .light-bg {
+            opacity: 1;
+        }
+
+        /* Nav */
+        .nav-back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 10px 25px;
+            color: var(--primary-color);
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .nav-back:hover {
+            transform: translateX(-5px);
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        /* Theme Switcher */
+        .theme-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .theme-switch:hover {
+            transform: scale(1.1);
+        }
+
+        /* Project Section (Original Layout Restoration) */
         .project-section {
             position: relative;
             z-index: 10;
@@ -21,115 +153,308 @@
             width: 100%;
         }
 
-        .project-title {
-            font-size: 3em;
-            color: #5fa8f0;
-            margin-bottom: 60px;
+        .section-title {
             text-align: center;
+            font-size: 3em;
+            margin-bottom: 60px;
+            color: var(--text-color);
+            text-shadow: 0 0 10px var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 700;
-            transition: color 0.3s ease;
         }
 
-        body.dark-theme .project-title {
-            color: #ffffff;
+        [data-theme="light"] .section-title {
+            text-shadow: none;
+            color: var(--primary-color);
         }
 
-        .project-card {
-            background: rgba(255, 255, 255, 0.9);
-            border: 2px solid #5fa8f0;
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
             border-radius: 15px;
             padding: 30px;
             margin-bottom: 30px;
-            box-shadow: 0 8px 32px rgba(95, 168, 240, 0.2);
-            backdrop-filter: blur(10px);
             transition: all 0.3s ease;
         }
 
-        body.dark-theme .project-card {
-            background: rgba(20, 30, 50, 0.9);
-            border-color: #ffffff;
-            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.2);
-        }
-
-        .project-card:hover {
+        .glass-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 40px rgba(95, 168, 240, 0.4);
-            border-color: #b8d9ff;
+            border-color: var(--primary-color);
+            box-shadow: 0 12px 40px rgba(0, 243, 255, 0.2);
         }
 
-        body.dark-theme .project-card:hover {
-            box-shadow: 0 12px 40px rgba(255, 255, 255, 0.4);
-            border-color: #ffffff;
+        [data-theme="light"] .glass-card:hover {
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.2);
         }
 
-        .project-card h3 {
-            color: #5fa8f0;
+        .glass-card h3 {
+            color: var(--primary-color);
             font-size: 1.5em;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s ease;
         }
 
-        body.dark-theme .project-card h3 {
-            color: #ffffff;
-        }
-
-
-        .project-card p {
-            color: #505060;
+        .project-description {
+            color: var(--text-muted);
             line-height: 1.8;
             font-size: 0.95em;
-            transition: color 0.3s ease;
+            margin-bottom: 20px;
         }
 
-        body.dark-theme .project-card p {
-            color: #b0b0b8;
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        body.dark-theme .project-card p {
-            color: #b0b0b8;
+        .tag {
+            font-size: 0.8em;
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        [data-theme="light"] .tag {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
         }
     </style>
 </head>
+
 <body>
+    <a href="main.html" class="nav-back">← Back</a>
+
+    <button class="theme-switch" id="theme-toggle" title="Switch Theme">
+        <span id="theme-icon">☀️</span>
+    </button>
+
+    <div class="light-bg"></div>
+    <canvas id="galaxy-canvas"></canvas>
+
     <div class="project-section">
-        <div class="projects-container">
-            <h2 class="project-title">Projects</h2>
-            
-            <div class="project-card">
+        <div class="project-container">
+            <h1 class="section-title">Mission Log: Projects</h1>
+
+            <div class="glass-card">
                 <h3>Sorting Algorithm Visualizer</h3>
-                <p>Created a visualizer for sorting algorithms using Python and Matplotlib. Allows users to see how different algorithms work step-by-step.</p>
+                <p class="project-description">
+                    A real-time visualizer for sorting algorithms (Bubble, Merge, Quick) using Python and Matplotlib.
+                    Visualizes step-by-step execution to aid educational understanding of algorithmic time complexity.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Matplotlib</span>
+                    <span class="tag">Algorithmic</span>
+                </div>
             </div>
 
-            <div class="project-card">
+            <div class="glass-card">
                 <h3>Rock Paper Scissors</h3>
-                <p>Developed an interactive Rock Paper Scissors game with a modern and visually appealing interface using HTML, CSS, and JavaScript. The game allows users to play against the computer with smooth animations, real-time score updates, and responsive design for an engaging experience.</p>
+                <p class="project-description">
+                    Interactive web game featuring a modern UI, score tracking, and smooth animations.
+                    Demonstrates DOM manipulation and game logic implementation in vanilla JavaScript.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">HTML/CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Game Dev</span>
+                </div>
             </div>
 
-            <div class="project-card">
+            <div class="glass-card">
                 <h3>Rainfall Prediction</h3>
-                <p>Built a rainfall prediction system using machine learning techniques. The project analyzes historical weather data to forecast rainfall patterns, helping users and organizations make informed decisions. Implemented data preprocessing, feature selection, and predictive modeling to ensure accurate predictions.</p>
+                <p class="project-description">
+                    Machine Learning system analyzing historical weather data to forecast rainfall patterns.
+                    Features extensive data preprocessing, feature engineering, and predictive modeling for high
+                    accuracy.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">Data Analysis</span>
+                </div>
             </div>
 
-            <div class="project-card">
-                <h3>2048 Game</h3>
-                <p>Built a 2048 game clone using Python. Implemented core game mechanics including tile movement, merging, and scoring. The game features a responsive design and smooth animations for an engaging user experience.</p>
+            <div class="glass-card">
+                <h3>2048 Game Clone</h3>
+                <p class="project-description">
+                    A faithful recreation of the popular 2048 puzzle game using Python.
+                    Implements complex grid logic, tile merging algorithms, and state management.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Game Logic</span>
+                    <span class="tag">UI</span>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Personal Portfolio Website</h3>
-                <p>Designed and developed a personal portfolio website using HTML, CSS, and JavaScript. The website showcases my projects, skills, and experience in a visually appealing manner. Implemented responsive design principles to ensure optimal viewing across devices.</p>
-        </div>
-            <div class="project-card">
-            <h3>Air Canvas</h3>
-            <p>Developed an Air Canvas application that allows users to draw in the air using hand gestures. Utilizes computer vision and OpenCV to track hand movements and create digital drawings in real-time. Users can change colors, brush size, and save their artwork directly to the computer.</p>
-        </div>
-        <div class="project-card">
+
+            <div class="glass-card">
+                <h3>Personal Portfolio</h3>
+                <p class="project-description">
+                    The very site you are viewing. A showcase of advanced CSS3 techniques,
+                    HTML5 Canvas animations, and responsiveness.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">HTML5 Canvas</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">Design</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3>Air Canvas</h3>
+                <p class="project-description">
+                    Computer Vision application using OpenCV to track hand gestures for air-drawing.
+                    Allows selection of colors and brush sizes via hand movements.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">OpenCV</span>
+                    <span class="tag">Computer Vision</span>
+                    <span class="tag">Python</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
                 <h3>Air Piano Tiles</h3>
-                <p>Developed an interactive piano tiles game using hand gestures. Users can play piano tiles by moving their hands in the air, with real-time feedback and visual effects. The game features a responsive design and smooth animations for an engaging user experience.</p>
+                <p class="project-description">
+                    Gesture-based instrument interface. Users play piano notes by moving hands
+                    over virtual tiles in the air, utilizing real-time video processing.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">OpenCV</span>
+                    <span class="tag">Audio Processing</span>
+                    <span class="tag">Interaction Design</span>
+                </div>
             </div>
+        </div>
+    </div>
 
+    <script>
+        /**
+         * Interactive Galaxy Engine (Shared)
+         */
+        const canvas = document.getElementById('galaxy-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+        let mouse = { x: 0, y: 0 };
+        const numStars = 150;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            initStars();
+        }
+        window.addEventListener('resize', resize);
+
+        document.addEventListener('mousemove', (e) => {
+            const centerX = width / 2;
+            const centerY = height / 2;
+            mouse.x = (e.clientX - centerX) / centerX;
+            mouse.y = (e.clientY - centerY) / centerY;
+        });
+
+        class Star {
+            constructor() { this.reset(true); }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.z = Math.random() * 2 + 0.5;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.speed = Math.random() * 0.2 + 0.05;
+                const colors = ['#ffffff', '#00f3ff', '#bc13fe'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.glow = Math.random() > 0.9;
+            }
+            update() {
+                const parallaxX = -mouse.x * this.z * 1.5;
+                const parallaxY = -mouse.y * this.z * 1.5;
+                this.y -= this.speed;
+                this.drawX = this.x + parallaxX;
+                this.drawY = this.y + parallaxY;
+                if (this.y < -10) this.y = height + 10;
+                if (this.x < -10) this.x = width + 10;
+                if (this.x > width + 10) this.x = -10;
+                if (Math.random() > 0.99) this.opacity = Math.random() * 0.5 + 0.5;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.drawX, this.drawY, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+            }
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < numStars; i++) stars.push(new Star());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            // Constellations
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.05)';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < stars.length; i++) {
+                for (let j = i + 1; j < stars.length; j++) {
+                    const dx = stars[i].drawX - stars[j].drawX;
+                    const dy = stars[i].drawY - stars[j].drawY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 80) {
+                        ctx.beginPath();
+                        ctx.moveTo(stars[i].drawX, stars[i].drawY);
+                        ctx.lineTo(stars[j].drawX, stars[j].drawY);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        let isGalaxy = true;
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.setAttribute('data-theme', 'light');
+            themeIcon.textContent = '🌌';
+            isGalaxy = false;
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (isGalaxy) {
+                document.body.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '🌌';
+                localStorage.setItem('theme', 'light');
+                isGalaxy = false;
+            } else {
+                document.body.removeAttribute('data-theme');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'galaxy');
+                isGalaxy = true;
+            }
+        });
+
+        // Initialize
+        resize();
+        animate();
+    </script>
 </body>
+
 </html>
